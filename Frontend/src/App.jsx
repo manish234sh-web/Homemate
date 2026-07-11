@@ -1,22 +1,27 @@
+// Current Member: Frontend Member
+// Current Folder: frontend/src
+// Current File: App.jsx
+// Purpose: Define routes for the entire application, connecting the Home page to Auth and Dashboard routes.
+// Dependencies: react-router-dom
+
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
 import Home from './pages/Home';
-import Shop from './pages/Shop';
-import Services from './pages/Services';
-import Profile from './pages/Profile';
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-background text-textDark">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Shop />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/profile" element={<Profile />} />
-        </Routes>
-      </div>
+      <Routes>
+        {/* Main Landing Page */}
+        <Route path="/" element={<Home />} />
+        
+        {/* Placeholder Routes for Features to be built */}
+        <Route path="/login" element={<div>Student Login Page (Coming Soon)</div>} />
+        <Route path="/signup" element={<div>Student Signup Page (Coming Soon)</div>} />
+        <Route path="/vendor/login" element={<div>Vendor Login Page (Coming Soon)</div>} />
+        <Route path="/vendor/apply" element={<div>Vendor Registration Application (Coming Soon)</div>} />
+        <Route path="/admin/login" element={<div>Admin Secure Login (Coming Soon)</div>} />
+      </Routes>
     </Router>
   );
 }
