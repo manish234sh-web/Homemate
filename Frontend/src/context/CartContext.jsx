@@ -1,23 +1,42 @@
-import { createContext, useState } from 'react';
+import React, { createContext, useState, useContext } from 'react';
 
-// This creates the actual context
-export const CartContext = createContext();
+const CartContext = createContext();
 
-// This is the provider component that will wrap our app
+export const useCart = () => useContext(CartContext);
+
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
-  const addToCart = (product) => {
-    setCart((prevCart) => [...prevCart, product]);
-    // A temporary alert so we know it worked!
-    alert(`${product.title} was added to your cart.`); 
+  const addToCart = (item) => {
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((i) => i.productId === item.productId);
+      if (existingItem) {
+        return prevCart.map((i) =>
+          i.productId === item.productId ? { ...i, quantity: i.quantity + item.quantity } : i
+        );
+      }
+      return [...prevCart, item];
+    });
   };
 
-  // Calculate how many items are in the cart
-  const cartCount = cart.length;
+  const removeFromCart = (productId) => {
+    setCart((prevCart) => prevCart.filter((i) => i.productId !== productId));
+  };
+
+  const updateQuantity = (productId, quantity) => {
+    if (quantity < 1) return;
+    setCart((prevCart) =>
+      prevCart.map((i) => (i.productId === productId ? { ...i, quantity } : i))
+    );
+  };
+
+  // NEW: Function to empty the cart after a successful checkout
+  const clearCart = () => {
+    setCart([]);
+  };
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, cartCount }}>
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart }}>
       {children}
     </CartContext.Provider>
   );
